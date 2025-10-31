@@ -1,0 +1,382 @@
+________________________________________________________________________________
+SWAP TWO VARIABLES
+<!DOCTYPE html>
+<html>
+<body>
+<h3>Swap Two Values</h3>
+<form onsubmit="swap(); return false;">
+  A: <input id="a"><br>
+  B: <input id="b"><br>
+  <input type="submit" value="Swap">
+</form>
+<p id="res"></p>
+
+<script>
+function swap() {
+  let a = document.getElementById("a").value;
+  let b = document.getElementById("b").value;
+  [a, b] = [b, a];
+  document.getElementById("res").innerHTML = "After swap: A=" + a + " B=" + b;
+}
+</script>
+</body>
+</html>
+________________________________________________________________________________
+
+ODD OR EVEN
+<!DOCTYPE html>
+<html>
+<body>
+<h3>Odd or Even</h3>
+<form onsubmit="check(); return false;">
+  Enter number: <input id="n"><br>
+  <input type="submit" value="Check">
+</form>
+<p id="res"></p>
+
+<script>
+function check() {
+  let n = document.getElementById("n").value;
+  if (n % 2 == 0)
+    document.getElementById("res").innerHTML = "Even";
+  else
+    document.getElementById("res").innerHTML = "Odd";
+}
+</script>
+</body>
+</html>
+________________________________________________________________________________
+MAX OF 3 ELEMENTS
+<!DOCTYPE html>
+<html>
+<body>
+<h3>Maximum of Three Numbers</h3>
+
+<form onsubmit="findMax(); return false;">
+  A: <input id="a"> 
+  B: <input id="b"> 
+  C: <input id="c"><br><br>
+  <input type="submit" value="Find Max">
+</form>
+
+<p id="res"></p>
+
+<script>
+function findMax() {
+  let a = document.getElementById("a").value;
+  let b = document.getElementById("b").value;
+  let c = document.getElementById("c").value;
+
+  let m = Math.max(a, b, c);
+
+  document.getElementById("res").innerHTML = "Max = " + m;
+}
+</script>
+
+</body>
+</html>
+________________________________________________________________________________
+LEAP YEAR
+<!DOCTYPE html>
+<html>
+<body>
+<h3>Leap Year</h3>
+<form onsubmit="leap(); return false;">
+  Enter year: <input id="y"><br>
+  <input type="submit" value="Check">
+</form>
+<p id="res"></p>
+
+<script>
+function leap() {
+  let y = document.getElementById("y").value;
+  if ((y % 4 == 0 && y % 100 != 0) || y % 400 == 0)
+    document.getElementById("res").innerHTML = "Leap Year";
+  else
+    document.getElementById("res").innerHTML = "Not Leap Year";
+}
+</script>
+</body>
+</html>
+________________________________________________________________________________
+RANDOM NUMBER
+<!DOCTYPE html>
+<html>
+<body>
+<h3>Random Number</h3>
+<form onsubmit="rand(); return false;">
+  Min: <input id="min"><br>
+  Max: <input id="max"><br>
+  <input type="submit" value="Generate"><br>
+</form>
+<p id="res"></p>
+
+<script>
+function rand() {
+  let min = document.getElementById("min").value;
+  let max = document.getElementById("max").value;
+  let random = Math.floor(Math.random() * (max - min + 1)) + +min;
+  document.getElementById("res").innerHTML = "Random: " + random;
+}
+</script>
+</body>
+</html>
+________________________________________________________________________________
+PRIME OR NOT
+<!DOCTYPE html>
+<html>
+<body>
+<h3>Prime Number</h3>
+<form onsubmit="prime(); return false;">
+  Enter number: <input id="n"><br>
+  <input type="submit" value="Check">
+</form>
+<p id="res"></p>
+
+<script>
+function prime() {
+  let n = document.getElementById("n").value;
+  if (n < 2) {
+    document.getElementById("res").innerHTML = "Not Prime";
+    return;
+  }
+  for (let i = 2; i < n; i++) {
+    if (n % i == 0) {
+      document.getElementById("res").innerHTML = "Not Prime";
+      return;
+    }
+  }
+  document.getElementById("res").innerHTML = "Prime";
+}
+</script>
+</body>
+</html>
+________________________________________________________________________________
+FACTORIAL
+<!DOCTYPE html>
+<html>
+<body>
+<h3>Factorial of a Number</h3>
+<form onsubmit="fact(); return false;">
+  Enter number: <input id="n"><br>
+  <input type="submit" value="Find">
+</form>
+<p id="res"></p>
+
+<script>
+function fact() {
+  let n = document.getElementById("n").value;
+  let f = 1;
+  for (let i = 1; i <= n; i++) 
+	f = f * i;
+  document.getElementById("res").innerHTML = "Factorial = " + f;
+}
+</script>
+</body>
+</html>
+________________________________________________________________________________
+FIBONACCI SERIES
+<!DOCTYPE html>
+<html>
+<body>
+  <form onsubmit="fibonacci(); return false;">
+    Enter number: <input id="n"><br> 
+    <input type="submit" value="Find">
+  </form>
+  <p id="res"></p>
+
+  <script>
+    function fibonacci() {
+      let n = document.getElementById("n").value;
+      let a = 0, b = 1, output = "";
+
+      for (let i = 0; i < n; i++) {
+        output += a + " ";
+        [a, b] = [b, a + b];
+      }
+
+      document.getElementById("res").innerHTML = output;
+    }
+  </script>
+</body>
+</html>
+________________________________________________________________________________
+ARMSTRONG NUMBER
+<!DOCTYPE html>
+<html>
+<body>
+<h3>Armstrong Number</h3>
+<form onsubmit="arm(); return false;">
+  Enter number: <input id="n"><br>
+  <input type="submit" value="Check">
+</form>
+<p id="res"></p>
+
+<script>
+function arm() {
+  let n = document.getElementById("n").value;
+  let sum = 0;
+  let len = n.length;
+  
+  for (let i = 0; i < len; i++) 
+	sum = sum + n[i] ** len;
+  
+  if (sum == n)
+    document.getElementById("res").innerHTML = "Armstrong";
+  else
+    document.getElementById("res").innerHTML = "Not Armstrong";
+}
+</script>
+</body>
+</html>
+________________________________________________________________________________
+REVERSE A STRING
+<!DOCTYPE html>
+<html>
+<body>
+<h3>Reverse a String</h3>
+<form onsubmit="rev(); return false;">
+  Enter text: <input id="t"><br>
+  <input type="submit" value="Reverse">
+</form>
+<p id="res"></p>
+
+<script>
+function rev() {
+  let t = document.getElementById("t").value;
+  let r = t.split("").reverse().join("");
+  document.getElementById("res").innerHTML = r;
+}
+</script>
+</body>
+</html>
+________________________________________________________________________________
+CALCULATOR
+<!DOCTYPE html>
+<html>
+<body>
+<h3>Basic Arithmetic</h3>
+<form onsubmit="calc(); return false;">
+  A: <input id="a"> <br>
+  B: <input id="b"><br>
+  <select id="op">
+    <option>+</option>
+	<option>-</option>
+	<option>*</option>
+	<option>/</option>
+  </select>
+  <input type="submit" value="Compute">
+</form>
+<p id="res"></p>
+
+<script>
+function calc() {
+  let a = document.getElementById("a").value;
+  let b = document.getElementById("b").value;
+  let op = document.getElementById("op").value;
+  let r = eval(a + op + b);
+  document.getElementById("res").innerHTML = "Result = " + r;
+}
+</script>
+</body>
+</html>
+________________________________________________________________________________
+DISPLAY STRING
+<!DOCTYPE html>
+<html>
+<body>
+<h3>Display String</h3>
+<form onsubmit="show(); return false;">
+  Enter text: <input id="t"><br>
+  <input type="submit" value="Show">
+</form>
+<p id="res"></p>
+
+<script>
+function show() {
+  let t = document.getElementById("t").value;
+  document.getElementById("res").innerHTML = t;
+}
+</script>
+</body>
+</html>
+________________________________________________________________________________
+IMAGE TO TEXT
+<!DOCTYPE html>
+<html>
+<body>
+<h3>Image to Text</h3>
+<img id="img" src="https://via.placeholder.com/100" onclick="change()">
+<p id="res"></p>
+
+<script>
+function change() {
+  document.getElementById("img").style.display = "none";
+  document.getElementById("res").innerHTML = "You clicked the image!";
+}
+</script>
+</body>
+</html>
+________________________________________________________________________________
+WISH USER
+<!DOCTYPE html>
+<html>
+<body onload="wish()">
+<h3>Greeting</h3>
+<p id="res"></p>
+
+<script>
+function wish() {
+  let h = new Date().getHours();
+  let msg = "";
+  if (h < 12) 
+	msg = "Good Morning";
+  else if (h < 18) 
+	msg = "Good Afternoon";
+  else 
+	msg = "Good Evening";
+  document.getElementById("res").innerHTML = msg;
+}
+</script>
+</body>
+</html>
+________________________________________________________________________________
+FORM VALIDATION
+<!DOCTYPE html>
+<html>
+<body>
+<h3>Form Validation</h3>
+<form onsubmit="return validate()">
+  Name: <input id="name"><br>
+  Email: <input id="email"><br>
+  Contact Number: <input id="number"><br>
+  <input type="submit" value="Submit">
+</form>
+<p id="res"></p>
+
+<script>
+function validate() {
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+  let number = document.getElementById("number").value;
+
+  if (name == "" || email == "" || number == "") {
+    document.getElementById("res").innerHTML = "All fields required!";
+    return false;
+  }
+  if (email.indexOf("@") == -1 || email.indexOf(".") == -1) {
+    document.getElementById("res").innerHTML = "Invalid email!";
+    return false;
+  }
+  if (number.length != 10) {
+    document.getElementById("res").innerHTML = "Contact number must be 10 digits!";
+    return false;
+  }
+
+  document.getElementById("res").innerHTML = "Form submitted!";
+  return false;
+}
+</script>
+</body>
+</html>
+________________________________________________________________________________
